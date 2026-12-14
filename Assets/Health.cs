@@ -10,6 +10,9 @@ public class PlayerHealth : MonoBehaviour
     
     bool dead = false;
     public float damage = 1f;
+    public float health = 3f;
+    public float timeOfDeath = 0;
+    public float timeSinceDeath = 0.1f;
     public float invincibility = 0.5f;
     private float invincibleTimeElapsed = 0f;
     public bool Invincible;
@@ -20,28 +23,6 @@ public class PlayerHealth : MonoBehaviour
         animator.SetBool("dead", false);
         Invincible = false;
     }
-
-    public float Health
-    {
-        set
-        {
-            health = value;
-            if(health <= 0)
-            {
-                animator.SetBool("dead", true);
-                if (Time.fixedDeltaTime <= 5)
-                {
-                    
-                }
-            }
-        }
-        get
-        {
-            return health;
-        }
-    }
-
-    public float health = 3;
 
     public void Damaged(float damage)
     {
@@ -55,6 +36,12 @@ public class PlayerHealth : MonoBehaviour
             animator.SetBool("dead", true);
             rb.linearVelocity = Vector2.zero;
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            timeOfDeath += Time.fixedDeltaTime;
+
+            if (timeOfDeath >= timeSinceDeath)
+            {
+                animator.enabled = false;
+            }
         }
     }
 
