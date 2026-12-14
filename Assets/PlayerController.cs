@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Processors;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -9,6 +11,11 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 1f;
     // Distance between the player and the object orobstacle that is considered a collision
     public float collisionOffset = 0.05f;
+    private int score = 0;
+    private int collectedCrops = 0;
+
+    private GameObject[] crops;
+    public TMPro.TextMeshProUGUI scoreText;
     public ContactFilter2D movementFilter;
 
     Vector2 movementInput;
@@ -23,12 +30,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        crops = GameObject.FindGameObjectsWithTag("Crop");
     }
 
     private void FixedUpdate()
@@ -54,10 +57,10 @@ public class PlayerController : MonoBehaviour
         }
 
         // Flip sprite when moving in other direction
-        if (movementInput < 0)
+        if (movementInput.x > 0)
         {
             spriteRenderer.flipX = true;
-        } else if (movementInput > 0)
+        } else if (movementInput.x < 0)
         {
             spriteRenderer.flipX = false;
         }
@@ -66,5 +69,32 @@ public class PlayerController : MonoBehaviour
     void OnMove(InputValue movementValue)
     {
         movementInput = movementValue.Get<Vector2>();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Crop" && collision.gameObject.activeSelf == true)
+        {
+            collision.gameObject.SetActive(false);
+            score += 1;
+            collectedCrops += 1;
+            scoreText.text = "Score: " + score;
+
+            if (collectedCrops >= crops.Length)
+            {
+                ResetCrops();
+            }
+        }
+        
+    }
+
+    private void ResetCrops()
+    {
+        foreach (GameObject crop in crops)
+        {
+            crop.SetActive(true);
+        }
+
+        collectedCrops = 0;
     }
 }

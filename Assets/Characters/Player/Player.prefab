@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8473667250939627035}
   - component: {fileID: 3485431824884790051}
   - component: {fileID: 2482123907051504813}
+  - component: {fileID: 490198906340009889}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: -1591502393637029787, guid: 976a3293e828b2f458f766e9936c3a0c, type: 3}
+  m_Sprite: {fileID: -7199595518471487171, guid: 7bcf5f8de39956c4c8abb1252470afa8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -135,8 +136,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47abefc3d5fe4e64585f966a7e21519b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 1
+  moveSpeed: 3
   collisionOffset: 0.02
+  scoreText: {fileID: 0}
   movementFilter:
     useTriggers: 0
     useLayerMask: 0
@@ -185,7 +187,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6316273049138474836}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -208,7 +210,7 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -321,3 +323,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &490198906340009889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6316273049138474836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3ea9bdbe4550084a8e4784c55a09779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 0
+  invincibility: 0.5
+  Invincible: 0
+  health: 3
