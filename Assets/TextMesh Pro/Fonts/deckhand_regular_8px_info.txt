@@ -1,0 +1,51 @@
+Deckhand Regular
+The main font used in Pixel Rascal apps and games.
+
+Size:          8px tall
+Crisp at:      8px, 16px, 24px, 32px... (whole multiples of 8px only)
+Line height:   10px (8px + 2px between lines)
+Width:         proportional (each glyph its own width)
+Digits:        all the same width (scores and timers don't jiggle)
+Kerning:       134 pairs
+Version:       1.0
+Author:        Pixel Rascal
+Website:       https://pixelrascal.com
+Copyright:     (c) 2026 PixelRascal.com
+Licence:       Pixel Rascal Font License (OFL)
+Licence text:  https://pixelrascal.com/font-license
+
+CHARACTERS: 218
+
+Basic Latin (ASCII) - 95 of 95
+  (space) ! " # $ % & ' ( ) * + , - . /
+  0 1 2 3 4 5 6 7 8 9 : ; < = > ?
+  @ A B C D E F G H I J K L M N O
+  P Q R S T U V W X Y Z [ \ ] ^ _
+  ` a b c d e f g h i j k l m n o
+  p q r s t u v w x y z { | } ~
+
+Latin-1 Supplement - 96 of 96
+  (no-break space) ¡ ¢ £ ¤ ¥ ¦ § ¨ © ª « ¬ (soft hyphen) ® ¯
+  ° ± ² ³ ´ µ ¶ · ¸ ¹ º » ¼ ½ ¾ ¿
+  À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï
+  Ð Ñ Ò Ó Ô Õ Ö × Ø Ù Ú Û Ü Ý Þ ß
+  à á â ã ä å æ ç è é ê ë ì í î ï
+  ð ñ ò ó ô õ ö ÷ ø ù ú û ü ý þ ÿ
+
+Latin Extended-A - 7 of 128
+  Œ œ Š š Ÿ Ž ž
+
+Latin Extended-B - 1 of 208
+  ƒ
+
+Spacing Modifier Letters - 2 of 80
+  ˆ ˜
+
+General Punctuation - 15 of 112
+  – — ‘ ’ ‚ “ ” „ † ‡ • … ‰ ‹ ›
+
+Currency Symbols - 1 of 48
+  €
+
+Letterlike Symbols - 1 of 80
+  ™
