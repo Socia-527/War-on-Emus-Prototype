@@ -4,10 +4,11 @@ using UnityEngine;
 public class projectile : MonoBehaviour
 {
     public float speed = 1f;
+    // This is the range of the bullet before being destroyed
     public float range = 5f;
     private float timeSpawned = 0f;
     public string tagTarget = "Bullet";
-    public float damage = 1f; // Add this field to define the damage value
+    public float damage = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +16,7 @@ public class projectile : MonoBehaviour
         
     }
 
-    // Update is called once per frame
+    // Basically destroys the bullet after the set time which is the range
     void Update()
     {
         transform.position += speed * transform.right * Time.deltaTime;
@@ -30,6 +31,7 @@ public class projectile : MonoBehaviour
         
     }
 
+    // Deals damage to the player also worth noting it can only hit the player
     private void OnTriggerEnter2D(Collider2D collider)
     {
         string tag = collider.gameObject.tag;

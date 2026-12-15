@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class HealthCounter : MonoBehaviour
 {
+    // Height of each helmet sprite (this is what you use to show how many health there is
+    // one helmet = 36f two helmets = 72f and so on
     [SerializeField]
     private float healthImageHeight = 36f;
     [SerializeField]
@@ -10,6 +12,7 @@ public class HealthCounter : MonoBehaviour
     private int currentHealth = 3;
     private RectTransform rect;
 
+    // Shows the current health
     public int CurrentHealth
     {
         get { return currentHealth; }
@@ -28,7 +31,7 @@ public class HealthCounter : MonoBehaviour
         UpdateHealthDisplay();
 
     }
-
+    // Updates the display (the helmets)
     private void UpdateHealthDisplay()
     {
         rect.SetSizeWithCurrentAnchors(
@@ -36,7 +39,7 @@ public class HealthCounter : MonoBehaviour
             healthImageHeight * currentHealth);
     }
 
-
+    // Removes health
     public void RemoveHealth(int num = 1)
     {
                CurrentHealth -= num;

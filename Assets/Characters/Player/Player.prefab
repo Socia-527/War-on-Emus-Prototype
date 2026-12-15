@@ -335,7 +335,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3ea9bdbe4550084a8e4784c55a09779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthCounter: {fileID: 0}
   damage: 0
+  health: 3
+  timeOfDeath: 0
+  timeSinceDeath: 0.1
   invincibility: 0.5
   Invincible: 0
-  health: 3
