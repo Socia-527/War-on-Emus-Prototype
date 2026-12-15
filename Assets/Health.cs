@@ -7,7 +7,8 @@ public class PlayerHealth : MonoBehaviour
 {
     Animator animator;
     Rigidbody2D rb;
-    
+    [SerializeField]
+    private HealthCounter healthCounter;
     bool dead = false;
     public float damage = 1f;
     public float health = 3f;
@@ -22,26 +23,37 @@ public class PlayerHealth : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator.SetBool("dead", false);
         Invincible = false;
+        healthCounter.CurrentHealth = (int)health;
     }
 
     public void Damaged(float damage)
     {
-        if (!Invincible && health > 0)
+        if (dead || Invincible)
         {
-            health -= damage;
-            animator.SetTrigger("isHit");
-            Invincible = true;
-        } else if (!Invincible && health <= 0)
+            return;
+        }
+        health -= damage;
+        if (health <= 0f)
         {
-            animator.SetBool("dead", true);
-            rb.linearVelocity = Vector2.zero;
-            rb.constraints = RigidbodyConstraints2D.FreezeAll;
-            timeOfDeath += Time.fixedDeltaTime;
+            Death();
+            return;
+        }
+        animator.SetTrigger("isHit");
+        Invincible = true;
+        healthCounter.CurrentHealth -= 1;
+    }
 
-            if (timeOfDeath >= timeSinceDeath)
-            {
-                animator.enabled = false;
-            }
+    private void Death()
+    {
+        Invincible = true;
+        animator.SetBool("dead", true);
+        rb.linearVelocity = Vector2.zero;
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        timeOfDeath += Time.fixedDeltaTime;
+
+        if (timeOfDeath >= timeSinceDeath)
+        {
+            animator.enabled = false;
         }
     }
 
